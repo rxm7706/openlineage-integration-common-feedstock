@@ -3,7 +3,7 @@ schema_version: 1
 
 context:
   name: openlineage-integration-common
-  version: "1.55.0"
+  version: "1.56.0"
 
 package:
   name: ${{ name|lower }}
@@ -11,7 +11,7 @@ package:
 
 source:
   url: https://github.com/OpenLineage/OpenLineage/archive/refs/tags/${{ version }}.tar.gz
-  sha256: e2183a44767491b1b9f59dba56ebf54c575a9d79181d8e0d806f56e4f2a92cb6
+  sha256: ea096eee2e99e51410dcc034032b0c380a54392cb69aa84589d9d76516c84807
 
 build:
   number: 0
@@ -24,13 +24,12 @@ requirements:
   host:
     - python ${{ python_min }}.*
     - pip
-    - uv-build >=0.9.4,<0.14.0
+    - uv-build >=0.9.4,<0.10.0
   run:
     - python >=${{ python_min }},<4.0
     - attrs >=19.3.0
-    - jinja2 >=2.11.3
-    - openlineage-python
-    - openlineage-sql >=1.55.0
+    - openlineage-python ==${{ version }}
+    - openlineage-sql ==${{ version }}
     - pyyaml >=5.3.1
 
 tests:
@@ -39,9 +38,7 @@ tests:
         - openlineage.common
         - openlineage.common.provider
       pip_check: true
-      python_version:
-        - ${{ python_min }}.*
-        - '*'
+      python_version: ${{ python_min }}.*
 
 about:
   summary: OpenLineage common python library for integrations
